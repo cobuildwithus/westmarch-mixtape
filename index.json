@@ -1,5 +1,15 @@
 [
   {
+    "song": "111857c0-c5e6-4869-b035-4f886c495b6c",
+    "review": "8886ccc1-2ba2-4afe-a56c-453af90d4c63",
+    "model": "gpt-6.3-astra",
+    "score": 8.8,
+    "prompt": 3,
+    "source": "volunteer-local",
+    "receiptId": "47e69cd1a406015892aa7f23600687686eab79117d1dc96b23cdb0abc428e672",
+    "outputSha384": "888a2368b569ba542a74cd796d9b4648ed72a38135e791de8cb74959137bcd70865e10cea778862c4f589c7269cedca7"
+  },
+  {
     "song": "1b990899-768c-414d-85b3-9de2a9ef8b04",
     "review": "93891d78-46f1-4f58-b852-619c4f779b5d",
     "model": "gpt-6.3-astra",
@@ -98,5 +108,15 @@
     "source": "volunteer-local",
     "receiptId": "e0419875156b037c57840333ca2b2dacded48870363ae4a8a042c00916339b86",
     "outputSha384": "d69cb93448776c38536de9a20d671cf9c3f96d4b3e84f27a5b3202c4a5bbeb125b5c485f7629b3331e82032ca8b8bf98"
+  },
+  {
+    "song": "ddb1ca2f-6f42-452a-861e-06f08bade59c",
+    "review": "019f6423-86c7-48cc-b2d8-f801f43f1585",
+    "model": "gpt-6.3-astra",
+    "score": 7.8,
+    "prompt": 3,
+    "source": "volunteer-local",
+    "receiptId": "961ac0f61cdb0751d107cacd497dadef35db05632c26661c294c5d9c926b7e18",
+    "outputSha384": "872f90a5079e5444c0a4c6d4730451a79f92328dbf3af52a39a1c8eab6d3748ca7fe2ebfb70dd3bba7f294602985b850"
   }
 ]
