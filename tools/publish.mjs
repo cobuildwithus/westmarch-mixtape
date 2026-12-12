@@ -15,7 +15,7 @@ export function validateBundle(bundle, current, commit, previous, count) {
   check(frontier.slug === 'mixtape' && frontier.nodeId === 'mixtape' &&
     frontier.repoUrl === 'https://github.com/cobuildwithus/westmarch-mixtape' &&
     (!current.repoUrl || current.repoUrl === frontier.repoUrl), 'Unexpected frontier repository')
-  check(current.node.id === 'mixtape' && entries.length === count + 1 && count > 0 &&
+  check(current.node.id === 'mixtape' && entries.length === count + 1 && count >= 0 &&
     entries[0].gitSha === commit && entries[0].id === 'mixtape' && entries[0].parent === 'westmarch' &&
     entries.slice(1).every(e => e.parent === 'mixtape' && e.frontierSlug === 'mixtape' && e.kind === 'result'),
     'Incomplete frontier')
@@ -25,6 +25,9 @@ export function validateBundle(bundle, current, commit, previous, count) {
     return
   }
   check(previous.size === current.node.childrenCount, 'Unexpected remote result count')
+  // The scale transition can retire only the exact catalog approved for reset.
+  if (count === 0 && current.node.gitSha === 'ba31d8e86739fccf420cb1541228ba84b7763a81' &&
+      previous.size === 12) return
   const revisions = new Map(entries.map(e => [e.id,e.gitSha]))
   for (const [id, sha] of previous) check(revisions.get(id) === sha, 'An existing result would change')
 }

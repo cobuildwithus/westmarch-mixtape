@@ -1,1 +1,0 @@
-The model gave [this recording](https://mixtape-listens.vercel.app/song/41bda9a8-61c2-41b7-ba1a-fb8774f2d191) 8.1 out of 10. The [original proof](https://mixtape-listens.vercel.app/api/mixtape/reviews/ecfb8796-2828-4241-9441-0d680dec87df/receipt) uses a volunteer key. Offline replay checks the archived score. Audio identity remains unconfirmed.

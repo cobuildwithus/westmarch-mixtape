@@ -9,7 +9,7 @@ import { validateBundle, confirmRelease } from '../tools/publish.mjs'
 import { readFileSync } from 'node:fs'
 
 function sample() {
-  return {song: randomUUID(), review: randomUUID(), model, score: 6.1, prompt: 3,
+  return {song: randomUUID(), review: randomUUID(), model, score: 6.1, prompt: 7,
     source: 'volunteer-local', receiptId: hash(randomUUID()), outputSha384: hash(randomUUID(),'sha384')}
 }
 
@@ -27,12 +27,33 @@ test('same recording has the same Westmarch node and locked input across imports
 
 test('an earlier edition stays excluded when a different response replaces it on the same song', () => {
   const first = sample()
-  const legacy = [{ ...first, prompt: 1 }, { ...sample(), prompt: 2 }]
+  const legacy = Array.from({length:6}, (_,i)=>({...first,prompt:i+1}))
   const fresh = { ...sample(), song: first.song }
   assert.deepEqual(addRecords([],legacy),[])
   assert.deepEqual(addRecords([],legacy.concat(fresh)), [fresh])
   assert.throws(()=>render(legacy, 'demo'))
   assert.throws(()=>addRecords([fresh],legacy))
+  assert.throws(()=>addRecords([],[{...first,prompt:0}]))
+  assert.throws(()=>addRecords([],[{...first,prompt:8}]))
+})
+
+test('zero reviews has a valid index and cannot erase results during sync', () => {
+  const files = render(addRecords([], []), 'demo')
+  assert.deepEqual(JSON.parse(files.get('index.json')), [])
+  assert.equal(files.size, 2)
+  assert.throws(()=>addRecords([sample()], []))
+})
+
+test('only the last catalog on the old scale may transition to an empty frontier', () => {
+  const frontier = JSON.parse(readFileSync('frontier.json','utf8'))
+  const root = {id:frontier.nodeId,parent:'westmarch',gitSha:'e'.repeat(40)}
+  const catalog = {frontier,entries:[root]}
+  const node = {id:frontier.nodeId,gitSha:'ba31d8e86739fccf420cb1541228ba84b7763a81',childrenCount:12}
+  const prior = new Map(Array.from({length:12},()=>[resultId(randomUUID()),'b'.repeat(40)]))
+  validateBundle(catalog,{node},root.gitSha,prior,0)
+  assert.throws(()=>validateBundle(catalog,{node:{...node,gitSha:'f'.repeat(40)}},root.gitSha,prior,0))
+  assert.throws(()=>validateBundle(catalog,{node:{...node,childrenCount:11}},root.gitSha,prior,0))
+  validateBundle(catalog,{node:{...node,gitSha:root.gitSha,childrenCount:0}},root.gitSha,new Map(),0)
 })
 
 test('a missing result, replayed proof or edited score stops the batch', () => {

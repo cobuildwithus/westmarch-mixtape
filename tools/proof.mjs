@@ -3,7 +3,7 @@ import { ml_dsa87 } from '@noble/post-quantum/ml-dsa.js'
 import { slh_dsa_sha2_256f } from '@noble/post-quantum/slh-dsa.js'
 import pins from './pins.json' with { type: 'json' }
 
-export const site = 'https://mixtape-listens.vercel.app'
+export const site = 'https://songstruck.ai'
 export const model = 'gpt-6.3-astra'
 export const hash = (input, algorithm = 'sha256') => createHash(algorithm).update(input).digest('hex')
 const digest = input => hash(input, 'sha384')

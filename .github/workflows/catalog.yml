@@ -46,7 +46,10 @@ jobs:
           npm test
       - id: batch
         run: |
-          git add -- work/ input-blobs/ CATALOG.md index.json
+          git add -- CATALOG.md index.json
+          if [[ -d work && -d input-blobs ]]; then
+            git add -- work/ input-blobs/
+          fi
           if ! git diff --cached --quiet; then
             git -c user.name="Catalog publisher" -c user.email="automation@catalog-bot.invalid" commit -m "Index verified listening results"
             git push origin HEAD:main

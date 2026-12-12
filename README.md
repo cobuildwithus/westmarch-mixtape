@@ -1,8 +1,8 @@
 # Mixtape
 
-[Browse the recording catalog](CATALOG.md) · [Read reviews](https://mixtape-listens.vercel.app/results) · [Explore the frontier](https://westmarch.org/tree/mixtape)
+[Browse the recording catalog](CATALOG.md) · [Read reviews](https://songstruck.ai/results) · [Explore the frontier](https://westmarch.org/tree/mixtape)
 
-Each entry records the score that a model returned after one listen. The public catalog starts at prompt edition 3. Earlier sessions stay excluded even when a recording receives a fresh review. The linked review and proof let you check that specific response. Scores describe the submitted collection, and different prompt editions can yield different rating distributions.
+Each entry records the score that a model returned after one listen. The current catalog starts with prompt edition 7. On this scale, 3 is ordinary, 5 is good and 7 is excellent. Earlier sessions stay excluded even when a recording receives a fresh review. The linked review and proof let you check that specific response. Scores describe the submitted collection, and different prompt editions can yield different rating distributions.
 
 ## How to check the results
 

@@ -16,6 +16,11 @@ npm run typecheck
 npm test
 npm run check
 npm run audit:board
+mkdir -p "$RUNNER_TEMP/jobs"
+if node -e 'process.exit(require("./index.json").length === 0 ? 0 : 1)'; then
+  echo "Empty catalog verified. No recordings to replay."
+  exit 0
+fi
 export WESTMARCH_SANDBOX_IMAGE=westmarch-science:ci
 docker build -t "$WESTMARCH_SANDBOX_IMAGE" - < tools/Dockerfile
 python3 -I tools/check-entries.py --jobs-dir "$RUNNER_TEMP/jobs"

@@ -4,7 +4,7 @@ import { addRecords, render } from './catalog.mjs'
 import { check, site, uuid, verify } from './proof.mjs'
 
 async function read(path, limit = 512 * 1024) {
-  const response = await fetch(site + '/api/mixtape' + path,
+  const response = await fetch(site + '/api/songstruck' + path,
     { redirect:'error', signal:AbortSignal.timeout(20000), headers:{accept:'application/json'} })
   check(response.ok && response.body && response.headers.get('content-type')?.includes('application/json'),
     'Public board unavailable')
@@ -21,8 +21,7 @@ async function read(path, limit = 512 * 1024) {
 async function fetchRows() {
   const [snapshot, config] = await Promise.all([read('?fresh=1', 16*1024*1024), read('/verifier')])
   const items = snapshot.songs.filter(item => item.status === 'reviewed')
-  check(snapshot.configured && items.length === snapshot.reviewedCount && items.length > 0,
-    'Incomplete or empty board')
+  check(snapshot.configured && items.length === snapshot.reviewedCount, 'Incomplete board')
   const rows = []
   for (let start = 0; start < items.length; start += 3) {
     const group = items.slice(start, start + 3)
@@ -68,7 +67,7 @@ async function main(mode) {
   if (initial) check(mode === '--sync' && !walk('work').length && !walk('input-blobs').length &&
     !existsSync('CATALOG.md'), 'Missing initial catalog')
   else {
-    check(prior.length > 0, 'Empty catalog')
+    check(Array.isArray(prior), 'Invalid catalog')
     compare(render(prior,replay))
   }
   if (mode === '--check') {
@@ -76,7 +75,6 @@ async function main(mode) {
     return
   }
   const next = addRecords(prior,await fetchRows())
-  check(next.length > 0, 'No eligible public results')
   const files = render(next,replay)
   if (mode === '--sync') {
     // No filesystem changes until every signature and existing entry has passed.

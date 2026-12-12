@@ -12,8 +12,8 @@ export function resultId(song) {
 export const format = value => JSON.stringify(value, null, 2) + '\n'
 const compare = (a, b) => a.song < b.song ? -1 : a.song > b.song ? 1 : 0
 
-// Only calibrated sessions are public. A fresh session can reuse the same song ID.
-const firstPublicEdition = 3
+// Scores from the earlier scales cannot be compared with this catalog.
+const firstPublicEdition = 7
 
 export function validate(row) {
   const {song, review, score, prompt, source, receiptId, outputSha384} = row
@@ -29,7 +29,7 @@ export function validate(row) {
 export function addRecords(previous, current) {
   const rows = new Map()
   for (const row of current) {
-    if (row.prompt === 1 || row.prompt === 2) continue
+    if (Number.isSafeInteger(row.prompt) && row.prompt > 0 && row.prompt < firstPublicEdition) continue
     validate(row)
     check(!rows.has(row.song), 'Repeated recording')
     rows.set(row.song, row)
@@ -60,7 +60,7 @@ export function render(records, replay) {
     const blob = 'input-blobs/' + digest
     const label = source === 'local-codex' ? 'Batch key' : 'Volunteer key'
     const page = site + '/song/' + song
-    const evidence = site + '/api/mixtape/reviews/' + review + '/receipt'
+    const evidence = site + '/api/songstruck/reviews/' + review + '/receipt'
     const ref = song.slice(0,8)
     const title = 'Recording ' + ref + ' scored ' + score.toFixed(1) + '/10'
     files.set(blob, data)
