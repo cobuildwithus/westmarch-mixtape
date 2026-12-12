@@ -5,7 +5,7 @@ import { ml_dsa87 } from '@noble/post-quantum/ml-dsa.js'
 import { slh_dsa_sha2_256f } from '@noble/post-quantum/slh-dsa.js'
 import { addRecords, render, resultId } from '../tools/catalog.mjs'
 import { hash, model, verifySignature } from '../tools/proof.mjs'
-import { validateBundle } from '../tools/publish.mjs'
+import { validateBundle, confirmRelease } from '../tools/publish.mjs'
 import { readFileSync } from 'node:fs'
 
 function sample() {
@@ -69,6 +69,18 @@ test('both Noldor signatures bind the payload and a fresh key cannot claim batch
     const signature = summary[key]
     assert.throws(()=>check({...summary,[key]:(signature[0]==='0'?'1':'0')+signature.slice(1)}))
   }
+})
+
+test('publication waits for the new revision and matching count, then stops retrying', async () => {
+  const pages = [
+    { node: {gitSha: 'old', childrenCount: 4} },
+    { node: {gitSha: 'new', childrenCount: 2} },
+    { node: {gitSha: 'new', childrenCount: 4} }
+  ]
+  const pause = async () => {}
+  await confirmRelease('new',4,async () => pages.shift(),pause)
+  assert.equal(pages.length,0)
+  await assert.rejects(confirmRelease('new',4,async () => ({node: {gitSha:'old',childrenCount:4}}),pause))
 })
 
 test('a new frontier cannot drop existing nodes or replace another repository', () => {

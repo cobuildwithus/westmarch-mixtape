@@ -35,6 +35,23 @@ const request = async (url, init = {}) => {
   return response.json()
 }
 
+// The node endpoint can return a cached generation for up to 35 seconds.
+// Use a unique query for every read and wait for the just-published revision.
+export async function readRoot() {
+  const url = api + 'nodes/mixtape?skipBoard=1&read=' + crypto.randomUUID()
+  return request(url, {cache:'no-store'})
+}
+
+export async function confirmRelease(head, count, readCurrent=readRoot,
+  pause=ms => new Promise(done => setTimeout(done,ms))) {
+  for (const ms of [0, 400, 1200, 3000, 6000]) {
+    if (ms) await pause(ms)
+    const root = await readCurrent()
+    if (root.node.gitSha === head && root.node.childrenCount === count) return
+  }
+  throw Error('Live revision confirmation timed out')
+}
+
 async function publish() {
   const env = process.env
   check(env.GITHUB_ACTIONS === 'true' && env.GITHUB_REPOSITORY === 'cobuildwithus/westmarch-mixtape' &&
@@ -44,7 +61,7 @@ async function publish() {
   check(head === env.RELEASE_REVISION && !git('status','--porcelain'), 'Expected a clean release revision')
   const bundle = JSON.parse(execFileSync('python3',['-I','tools/check-entries.py','--bundle'],
     {encoding:'utf8',maxBuffer:4*1024*1024}))
-  const current = await request(api + 'nodes/mixtape')
+  const current = await readRoot()
   const base = current.node.gitSha
   const previous = new Map()
   if (base) {
@@ -78,8 +95,7 @@ async function publish() {
     }
   }
   await post('tree/publish',bundle)
-  const after = await request(api + 'nodes/mixtape')
-  check(after.node.gitSha === head && after.node.childrenCount === count, 'Live tree does not match release')
+  await confirmRelease(head, count)
   console.log('Published',count,'results.',signing ? 'Replay signer enabled.' : 'Public records only.')
 }
 
