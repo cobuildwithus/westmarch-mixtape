@@ -1,0 +1,90 @@
+name: Publish catalog
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: mixtape-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bash tools/check.sh
+
+  collect:
+    if: github.repository == 'cobuildwithus/westmarch-mixtape' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.batch.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run sync
+          npm run check
+          npm test
+      - id: batch
+        run: |
+          git add -- work/ input-blobs/ CATALOG.md index.json
+          if ! git diff --cached --quiet; then
+            git -c user.name="Catalog publisher" -c user.email="automation@catalog-bot.invalid" commit -m "Index verified listening results"
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: collect
+    if: >-
+      always() && !cancelled() && github.repository == 'cobuildwithus/westmarch-mixtape'
+      && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      && (github.event_name == 'push' || needs.collect.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_REVISION: ${{ needs.collect.outputs.revision || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_REVISION }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: pending
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            live=$(curl -fsS https://westmarch.org/api/v2/nodes/mixtape | jq -r '.node.gitSha')
+            if [[ "$live" == "$RELEASE_REVISION" ]]; then
+              echo "unchanged=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - if: steps.pending.outputs.unchanged != 'true'
+        run: bash tools/check.sh
+      - if: steps.pending.outputs.unchanged != 'true'
+        env:
+          WESTMARCH_V2_VERIFIER_SIGNING_KEY: ${{ secrets.WESTMARCH_V2_VERIFIER_SIGNING_KEY }}
+        run: node tools/publish.mjs

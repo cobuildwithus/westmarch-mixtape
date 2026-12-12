@@ -1,0 +1,30 @@
+{
+  "id": "n_308s6zjmxn3fd5amxvek9mfrza",
+  "parent": "mixtape",
+  "kind": "result",
+  "title": "Recording c8531d7f scored 7.7/10",
+  "shortLabel": "c8531d7f",
+  "tags": [
+    "music"
+  ],
+  "targets": [
+    "uri:mixtape:c8531d7f-bafe-43d2-85b7-8fc791046bd0"
+  ],
+  "meta": {
+    "song": "c8531d7f-bafe-43d2-85b7-8fc791046bd0",
+    "review": "5a5de14c-ef73-48de-83ce-92d7dc1a8434",
+    "model": "gpt-6.3-astra",
+    "score": 7.7,
+    "prompt": 3,
+    "source": "volunteer-local",
+    "receiptId": "e0419875156b037c57840333ca2b2dacded48870363ae4a8a042c00916339b86",
+    "outputSha384": "d69cb93448776c38536de9a20d671cf9c3f96d4b3e84f27a5b3202c4a5bbeb125b5c485f7629b3331e82032ca8b8bf98"
+  },
+  "run": {
+    "cmd": [
+      "python3",
+      "-I",
+      "/work/run.py"
+    ]
+  }
+}

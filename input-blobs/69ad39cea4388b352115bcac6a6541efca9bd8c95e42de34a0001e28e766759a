@@ -1,0 +1,10 @@
+{
+  "song": "6c8fccfd-4162-46be-b8e9-ec662e5d3aff",
+  "review": "f4a26e29-44f5-4fff-9e1b-2a6e97f649be",
+  "model": "gpt-6.3-astra",
+  "score": 7.3,
+  "prompt": 3,
+  "source": "volunteer-local",
+  "receiptId": "1aec607c64e61b90104d652285c28a49332b2fb5d24b0ae1572294d4f43c13ad",
+  "outputSha384": "ecaf5f45e0d82f4ad83dff87041bdaa7bf5d88de213c53b09d71687a79d26c0323f26d067178dc393908c98620efc27b"
+}

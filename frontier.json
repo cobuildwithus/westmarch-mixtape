@@ -1,0 +1,14 @@
+{
+  "slug": "mixtape",
+  "nodeId": "mixtape",
+  "title": "Mixtape",
+  "shortLabel": "Mixtape",
+  "question": "Which music does an audio model rate most highly when the recordings come from listeners?",
+  "tags": [
+    "music",
+    "audio",
+    "model-behavior"
+  ],
+  "repoUrl": "https://github.com/cobuildwithus/westmarch-mixtape",
+  "benchmarkToolsSha": null
+}

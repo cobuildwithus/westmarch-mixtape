@@ -1,0 +1,30 @@
+{
+  "id": "n_5q9bkrt79jkgwj26dz31erk98e",
+  "parent": "mixtape",
+  "kind": "result",
+  "title": "Recording b82ab1cd scored 8.0/10",
+  "shortLabel": "b82ab1cd",
+  "tags": [
+    "music"
+  ],
+  "targets": [
+    "uri:mixtape:b82ab1cd-4efa-434e-9043-0573220cedb7"
+  ],
+  "meta": {
+    "song": "b82ab1cd-4efa-434e-9043-0573220cedb7",
+    "review": "a15547ff-a921-43ec-bdc4-541b9c65ffe9",
+    "model": "gpt-6.3-astra",
+    "score": 8,
+    "prompt": 3,
+    "source": "volunteer-local",
+    "receiptId": "1754590c39f155f288158c47a7c48b036f58f14855dd15459cc545520d892885",
+    "outputSha384": "98535cdf15785c3cc59d3c6b9c6ce995f552fc0b900f4b81f447ee00586a39a6179d982dd760fbbc5772f5d25c43c85f"
+  },
+  "run": {
+    "cmd": [
+      "python3",
+      "-I",
+      "/work/run.py"
+    ]
+  }
+}

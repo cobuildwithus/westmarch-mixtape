@@ -1,0 +1,30 @@
+{
+  "id": "n_1n1w3emfqkgedkfsvbjf6tw32c",
+  "parent": "mixtape",
+  "kind": "result",
+  "title": "Recording 41bda9a8 scored 8.1/10",
+  "shortLabel": "41bda9a8",
+  "tags": [
+    "music"
+  ],
+  "targets": [
+    "uri:mixtape:41bda9a8-61c2-41b7-ba1a-fb8774f2d191"
+  ],
+  "meta": {
+    "song": "41bda9a8-61c2-41b7-ba1a-fb8774f2d191",
+    "review": "ecfb8796-2828-4241-9441-0d680dec87df",
+    "model": "gpt-6.3-astra",
+    "score": 8.1,
+    "prompt": 3,
+    "source": "volunteer-local",
+    "receiptId": "35b9dfb2c45ec3c8bb1fd849383c17a14b7401c4c00f3dacd6d68fb442e22f9a",
+    "outputSha384": "f78795abda56c6b54e7cdace004bfa719f609dfb376ed5b63358c3787d28646d4220c64ba4c2322d18390e7bf7f5cb85"
+  },
+  "run": {
+    "cmd": [
+      "python3",
+      "-I",
+      "/work/run.py"
+    ]
+  }
+}

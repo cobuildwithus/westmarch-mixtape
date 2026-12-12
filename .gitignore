@@ -1,0 +1,7 @@
+node_modules/
+.westmarch/
+__pycache__/
+*.pyc
+*.log
+.env*
+.DS_Store

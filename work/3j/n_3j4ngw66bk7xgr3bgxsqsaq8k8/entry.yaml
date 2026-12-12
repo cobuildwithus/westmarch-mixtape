@@ -1,0 +1,30 @@
+{
+  "id": "n_3j4ngw66bk7xgr3bgxsqsaq8k8",
+  "parent": "mixtape",
+  "kind": "result",
+  "title": "Recording 3477b82d scored 7.6/10",
+  "shortLabel": "3477b82d",
+  "tags": [
+    "music"
+  ],
+  "targets": [
+    "uri:mixtape:3477b82d-d29f-4a3d-82f6-5e7e60773e9f"
+  ],
+  "meta": {
+    "song": "3477b82d-d29f-4a3d-82f6-5e7e60773e9f",
+    "review": "5147d91d-9653-4744-a89d-150d5a9b783b",
+    "model": "gpt-6.3-astra",
+    "score": 7.6,
+    "prompt": 3,
+    "source": "volunteer-local",
+    "receiptId": "aded1c2744bc570516abc880e924649f3b2829b5c6dd1b9aa98faf7c2ab6bc29",
+    "outputSha384": "6abf3ba7c3122ff45388447ebcbad6e68659b53285487b977a9815698c56a6b62ab2a4896be1367f33354863f1d75456"
+  },
+  "run": {
+    "cmd": [
+      "python3",
+      "-I",
+      "/work/run.py"
+    ]
+  }
+}

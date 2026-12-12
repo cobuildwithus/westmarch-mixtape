@@ -1,0 +1,23 @@
+{
+  "name": "westmarch-mixtape",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "sync": "node tools/sync.mjs --sync",
+    "audit:board": "node tools/sync.mjs --audit",
+    "check": "node tools/sync.mjs --check",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc -p jsconfig.json"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
