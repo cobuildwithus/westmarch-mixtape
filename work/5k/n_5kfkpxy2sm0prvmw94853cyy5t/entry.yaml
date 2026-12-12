@@ -1,0 +1,30 @@
+{
+  "id": "n_5kfkpxy2sm0prvmw94853cyy5t",
+  "parent": "mixtape",
+  "kind": "result",
+  "title": "Recording 1f5506bc scored 7.7/10",
+  "shortLabel": "1f5506bc",
+  "tags": [
+    "music"
+  ],
+  "targets": [
+    "uri:mixtape:1f5506bc-877a-4490-a15b-00dda47fe282"
+  ],
+  "meta": {
+    "song": "1f5506bc-877a-4490-a15b-00dda47fe282",
+    "review": "15e933a9-2b92-4b60-ad39-84ab8c8bc357",
+    "model": "gpt-6.3-astra",
+    "score": 7.7,
+    "prompt": 3,
+    "source": "volunteer-local",
+    "receiptId": "ccdfc472d916a99a9c6a2f932ddd95266e38e44bccf951b1e3f890a3043f52f3",
+    "outputSha384": "88592aafdb6e60f6d732481d36abf792489e8e6aa1f74b03efac8612e451634a5a71b207ed74cf4e146188c1f75e98d5"
+  },
+  "run": {
+    "cmd": [
+      "python3",
+      "-I",
+      "/work/run.py"
+    ]
+  }
+}
