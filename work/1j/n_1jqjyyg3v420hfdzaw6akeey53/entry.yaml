@@ -1,0 +1,30 @@
+{
+  "id": "n_1jqjyyg3v420hfdzaw6akeey53",
+  "parent": "mixtape",
+  "kind": "result",
+  "title": "Recording ddb1ca2f scored 7.6/10",
+  "shortLabel": "ddb1ca2f",
+  "tags": [
+    "music"
+  ],
+  "targets": [
+    "uri:mixtape:ddb1ca2f-6f42-452a-861e-06f08bade59c"
+  ],
+  "meta": {
+    "song": "ddb1ca2f-6f42-452a-861e-06f08bade59c",
+    "review": "7bc70868-4f0f-4b6f-a809-f5459ecd6740",
+    "model": "gpt-6.3-astra",
+    "score": 7.6,
+    "prompt": 7,
+    "source": "volunteer-local",
+    "receiptId": "a4f502fd16bc778288066873b31d6ee9b37083b45b65089d16f7bf29872e704c",
+    "outputSha384": "3d36df5dcd2cc62df240daa4c1336a3e8b40ff143415c05da7254409589233b55cc892112339ccf3ebde57504eca88de"
+  },
+  "run": {
+    "cmd": [
+      "python3",
+      "-I",
+      "/work/run.py"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+The model gave [this recording](https://songstruck.ai/song/65d71ffd-9041-4076-94da-22a403352848) 9.5 out of 10. The [original proof](https://songstruck.ai/api/songstruck/reviews/60645447-a6e6-4b9a-b797-3fab28116b65/receipt) uses a volunteer key. Offline replay checks the archived score. Audio identity remains unconfirmed.
